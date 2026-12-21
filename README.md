@@ -51,3 +51,7 @@ Bump `Casks/brewstore.rb` `version` and `sha256` when a GitHub release is publis
 ```bash
 shasum -a 256 BrewStore-VERSION-arm64.dmg
 ```
+
+## Automation
+
+The `brew bump` scheduled workflow re-checks GitHub Releases and opens version PRs. Re-enabled 2026-12-21 after GitHub disabled it for 60 days of repository inactivity.
