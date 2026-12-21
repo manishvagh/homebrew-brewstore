@@ -2,8 +2,7 @@ cask "brewstore" do
   version "1.3.9"
   sha256 "a522297be97699a29963f5c756200501af8978074e59b7d61a9d491cca87a83e"
 
-  url "https://github.com/manishvagh/BrewStore-by-Manish-Vagh/releases/download/v#{version}/BrewStore-#{version}-arm64.dmg",
-      verified: "github.com/manishvagh/BrewStore-by-Manish-Vagh/"
+  url "https://github.com/manishvagh/BrewStore-by-Manish-Vagh/releases/download/v#{version}/BrewStore-#{version}-arm64.dmg"
   name "BrewStore"
   desc "App Store–style GUI for Homebrew"
   homepage "https://brewstore.app/"
@@ -14,15 +13,15 @@ cask "brewstore" do
   end
 
   auto_updates true
-  depends_on macos: :monterey
   depends_on arch: :arm64
+  depends_on macos: :monterey
 
   app "BrewStore.app"
 
   # Unsigned build — clear Gatekeeper quarantine so first launch works.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-cr", "#{appdir}/BrewStore.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-cr", "{{appdir}}/BrewStore.app"]
   end
 
   zap trash: [
