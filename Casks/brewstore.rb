@@ -1,6 +1,6 @@
 cask "brewstore" do
-  version "1.3.9"
-  sha256 "a522297be97699a29963f5c756200501af8978074e59b7d61a9d491cca87a83e"
+  version "1.4.0"
+  sha256 "e49acfd94434bc678cd57786de952f64b6e3e8d2f3969da8d10767c5265ae907"
 
   url "https://github.com/manishvagh/BrewStore-by-Manish-Vagh/releases/download/v#{version}/BrewStore-#{version}-arm64.dmg"
   name "BrewStore"
